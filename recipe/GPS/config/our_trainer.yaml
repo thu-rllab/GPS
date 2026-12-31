@@ -1,0 +1,41 @@
+hydra:
+  searchpath:
+    - file://verl/trainer/config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  gen_batch_size: ${data.train_batch_size}
+
+
+reward_model:
+  reward_manager: deepscaler
+
+algorithm:
+  filter_groups:
+    enable: False
+    metric: null # acc / score / seq_reward / seq_final_reward / ...
+    max_num_gen_batches: 0 # Non-positive values mean no upper limit
+    filter_min: 0.0
+    filter_max: 1.0
+  adapt_weight: False
+  adapt_weight_max: 3.0
+
+trainer:
+  project_name: verl-our
+
+
+tasksampler:
+  framework: 0
+  ts_ratio: 1.0
+  gamma_2: 0.0
+  gps_proxy_lr: 0.0001
+  gps_kl_weight: 1
+  gps_diversity_type: null
+  gps_loss_type: mse
+  gps_prior_history: 1
+  gps_train_epochs: 20
+  gps_train_epochs_low: 20
+  gps_encoder_transformer: True
